@@ -1,0 +1,212 @@
+.usuarios-header {
+  margin-bottom: 34px;
+  padding: 22px;
+  border-left: 5px solid #ff2800;
+  background: linear-gradient(90deg, rgba(255, 40, 0, .15), transparent);
+  border-radius: 18px;
+}
+
+.eyebrow {
+  color: #ffd100;
+  text-transform: uppercase;
+  letter-spacing: 5px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.usuarios-header {
+  margin-bottom: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.usuarios-texto {
+  border-left: 5px solid #ff2800;
+  padding-left: 24px;
+}
+
+.header-logo-ferrari {
+  width: 95px;
+  height: 125px;
+  object-fit: contain;
+  border-radius: 14px;
+  box-shadow:
+    0 0 25px rgba(255, 209, 0, .25),
+    0 0 40px rgba(255, 40, 0, .18);
+}
+
+.eyebrow {
+  color: #ffd100;
+  text-transform: uppercase;
+  letter-spacing: 5px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.usuarios-header h2 {
+   font-family: var(--font-titulo); 
+  font-size: 52px;
+  margin: 8px 0;
+  font-weight: 600;
+
+  background: linear-gradient(
+    90deg,
+    #ff2800,
+    #ffd100,
+    #ff6b00,
+    #ff2800
+  );
+
+  background-size: 300% auto;
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+
+  animation: ferrariRGB 4s linear infinite;
+}
+
+@keyframes ferrariRGB {
+  0% {
+    background-position: 0% center;
+  }
+
+  100% {
+    background-position: 300% center;
+  }
+}
+
+.usuarios-header p {
+  color: #ddd;
+  font-size: 18px;
+}
+
+.clientes-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px;
+}
+
+.cliente-card {
+  position: relative;
+  min-width: 0;
+  min-height: 500px;
+
+  background: linear-gradient(180deg, #171717, #050505);
+
+  border-radius: 26px;
+  overflow: hidden;
+
+  border: 1px solid rgba(255, 209, 0, .25);
+
+  box-shadow: 0 22px 60px rgba(0, 0, 0, .45);
+
+  transition: all .3s ease;
+}
+
+.cliente-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    135deg,
+    rgba(255, 40, 0, .18),
+    transparent 40%
+  );
+
+  opacity: 0;
+  transition: .3s ease;
+  pointer-events: none;
+}
+
+.cliente-card:hover {
+  transform: translateY(-10px) scale(1.02);
+
+  border-color: #ffd100;
+
+  box-shadow:
+    0 30px 80px rgba(255, 40, 0, .25),
+    0 0 25px rgba(255, 209, 0, .1);
+}
+
+.cliente-card:hover::before {
+  opacity: 1;
+}
+
+.cliente-card img {
+  width: 100%;
+  height: 280px;
+
+  object-fit: contain;
+  object-position: center;
+
+  background: #050505;
+
+  transition: .35s ease;
+}
+
+.cliente-card:hover img {
+  transform: scale(1.05);
+}
+
+.contenido {
+  padding: 22px;
+}
+
+.contenido h3 {
+  color: white;
+  font-size: 30px;
+  margin: 14px 0;
+  font-family: var(--font-titulo);
+}
+
+.contenido p {
+  color: #ddd;
+  margin: 12px 0;
+  font-size: 17px;
+}
+
+.badge {
+  display: inline-block;
+
+  background: linear-gradient(
+    135deg,
+    #ffd100,
+    #ffb700
+  );
+
+  color: #111;
+
+  padding: 10px 18px;
+
+  border-radius: 999px;
+
+  font-weight: bold;
+
+  box-shadow: 0 0 15px rgba(255, 209, 0, .25);
+}
+
+.cliente-status {
+  color: #ffd100 !important;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+@media (max-width: 1200px) {
+  .clientes-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 800px) {
+  .clientes-grid {
+    grid-template-columns: 1fr;
+  }
+}

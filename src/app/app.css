@@ -1,0 +1,280 @@
+:root {
+  --font-titulo: 'Montserrat', sans-serif;
+  --font-texto: 'Lora', serif;
+}
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+   font-family: var(--font-texto);
+}
+
+.topbar h1 {
+  font-family: var(--font-titulo);
+  font-size: 24px;
+  font-weight: 700;
+  margin: 0;
+
+  background: linear-gradient(90deg, #ff2800, #ffd100, #ff2800);
+  background-size: 200% auto;
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  animation: topbarTitle 4s linear infinite;
+}
+
+@keyframes topbarTitle {
+  from {
+    background-position: 0% center;
+  }
+
+  to {
+    background-position: 200% center;
+  }
+}
+
+.layout {
+  min-height: 100vh;
+  display: flex;
+  background:
+    radial-gradient(circle at top left, rgba(255, 209, 0, 0.18), transparent 30%),
+    linear-gradient(135deg, #120000, #260000 45%, #050505);
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.sidebar {
+  width: 260px;
+  background: rgba(8, 8, 8, 0.96);
+  border-right: 1px solid rgba(255, 209, 0, 0.25);
+  padding: 24px;
+  transition: width 0.3s ease, padding 0.3s ease;
+  overflow: hidden;
+}
+
+.sidebar-cerrada .sidebar {
+  width: 0;
+  padding: 0;
+}
+
+.logo {
+  margin-bottom: 40px;
+}
+
+.logo span {
+  display: block;
+  font-size: 34px;
+  font-weight: bold;
+  color: #ff2800;
+}
+
+.logo small {
+  color: #ffd100;
+}
+
+.sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sidebar a {
+  position: relative;
+  color: #f5f5f5;
+  text-decoration: none;
+  padding: 14px 18px;
+  border-radius: 14px;
+  font-family: var(--font-titulo);
+  font-weight: 500;
+  overflow: hidden;
+
+  background: transparent;
+  border: 1px solid transparent;
+
+  transition: all .3s ease;
+}
+
+.sidebar a:hover,
+.sidebar a.activo {
+  background: #050505;
+  color: #ff2800;
+
+  border: 1px solid rgba(255, 40, 0, .75);
+
+  box-shadow:
+    0 0 12px rgba(255, 40, 0, .55),
+    inset 0 0 18px rgba(255, 40, 0, .12);
+
+  text-shadow:
+    0 0 8px rgba(255, 40, 0, .9);
+}
+
+.sidebar a::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 15%;
+  width: 4px;
+  height: 70%;
+  border-radius: 999px;
+
+  background: #ffd100;
+
+  opacity: 0;
+  transform: scaleY(0);
+
+  transition: .3s ease;
+}
+
+.sidebar a:hover::before,
+.sidebar a.activo::before {
+  opacity: 1;
+  transform: scaleY(1);
+
+  animation: ferrariBar 1.5s infinite alternate;
+}
+
+.sidebar a:hover,
+.sidebar a.activo {
+  background: #050505;
+
+  color: #ff2800;
+
+  border: 1px solid #ffd100;
+
+  animation: ferrariGlow 2s infinite alternate;
+
+  text-shadow:
+    0 0 8px rgba(255,40,0,.9),
+    0 0 18px rgba(255,40,0,.4);
+}
+
+.sidebar a:hover {
+  transform: translateX(6px);
+}
+@keyframes ferrariBar {
+  from {
+    background: #ffd100;
+    box-shadow: 0 0 12px #ffd100;
+  }
+
+  to {
+    background: #ff8c00;
+    box-shadow: 0 0 12px #ff8c00;
+  }
+}
+
+@keyframes ferrariGlow {
+
+  0% {
+    border-color: #ffd100;
+
+    box-shadow:
+      0 0 10px rgba(255,209,0,.8),
+      0 0 25px rgba(255,209,0,.4),
+      inset 0 0 15px rgba(255,209,0,.12);
+  }
+
+  50% {
+    border-color: #ff8c00;
+
+    box-shadow:
+      0 0 12px rgba(255,140,0,.8),
+      0 0 30px rgba(255,140,0,.45),
+      inset 0 0 18px rgba(255,140,0,.12);
+  }
+
+  100% {
+    border-color: #ffd100;
+
+    box-shadow:
+      0 0 10px rgba(255,209,0,.8),
+      0 0 25px rgba(255,209,0,.4),
+      inset 0 0 15px rgba(255,209,0,.12);
+  }
+}
+
+.contenido {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  height: 72px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 28px;
+  background: rgba(10, 10, 10, 0.75);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 209, 0, 0.25);
+}
+
+.topbar button {
+  border: none;
+  background: #ffd100;
+  color: #111;
+  font-size: 22px;
+  border-radius: 12px;
+  width: 46px;
+  height: 46px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+
+
+.vista {
+  margin: 30px;
+  padding: 30px;
+  border-radius: 24px;
+  background: rgba(10, 10, 10, 0.72);
+  border: 1px solid rgba(255, 209, 0, 0.2);
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.45);
+  min-height: calc(100vh - 132px);
+}
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+
+  padding: 20px 10px 30px;
+}
+
+.logo-ferrari {
+  width: 90px;
+  height: 120px;
+
+  object-fit: contain;
+
+  border-radius: 12px;
+
+  box-shadow:
+    0 0 25px rgba(255, 209, 0, .25),
+    0 0 40px rgba(255, 40, 0, .15);
+
+  transition: .3s ease;
+}
+
+.logo-ferrari:hover {
+  transform: scale(1.05);
+}
+
+.logo span {
+  color: #ffd100;
+  font-size: 22px;
+  font-weight: bold;
+  text-align: center;
+}
+
+.logo small {
+  color: #ddd;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}

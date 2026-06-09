@@ -1,0 +1,287 @@
+.productos-header {
+  margin-bottom: 38px;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+
+.productos-texto {
+  border-left: 5px solid #ff2800;
+  padding-left: 24px;
+}
+
+.eyebrow {
+  color: #ffd100;
+  text-transform: uppercase;
+  letter-spacing: 5px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.productos-header h2 {
+  font-size: 52px;
+  margin: 8px 0;
+  font-weight: 600;
+ font-family: var(--font-titulo);
+  background: linear-gradient(
+    90deg,
+    #ff2800,
+    #ffd100,
+    #ff6b00,
+    #ff2800
+  );
+
+  background-size: 300% auto;
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+
+  animation:
+    ferrariGradient 4s linear infinite,
+    ferrariGlow 2s ease-in-out infinite;
+}
+
+.productos-header p {
+  color: #ddd;
+  font-size: 18px;
+}
+
+.header-logo-ferrari {
+  width: 95px;
+  height: 125px;
+  object-fit: contain;
+  border-radius: 14px;
+
+  box-shadow:
+    0 0 25px rgba(255, 209, 0, .25),
+    0 0 40px rgba(255, 40, 0, .18);
+}
+
+@keyframes ferrariGradient {
+  from {
+    background-position: 0% center;
+  }
+
+  to {
+    background-position: 300% center;
+  }
+}
+
+@keyframes ferrariGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 8px #ff2800);
+  }
+
+  50% {
+    filter: drop-shadow(0 0 18px #ffd100);
+  }
+}
+
+.grid-autos {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px;
+}
+
+.auto-card {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 26px;
+  background: linear-gradient(180deg, #171717, #050505);
+  border: 1px solid rgba(255, 209, 0, .28);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, .45);
+  transition: transform .28s ease, box-shadow .28s ease, border-color .28s ease;
+}
+
+.auto-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 40, 0, .22), transparent 38%);
+  opacity: 0;
+  transition: opacity .28s ease;
+  pointer-events: none;
+}
+
+.auto-card:hover {
+  transform: translateY(-10px) scale(1.015);
+  border-color: #ffd100;
+  box-shadow: 0 30px 80px rgba(255, 40, 0, .28);
+}
+
+.auto-card:hover::before {
+  opacity: 1;
+}
+
+.auto-card img {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  display: block;
+  transition: transform .35s ease, filter .35s ease;
+}
+
+.auto-card:hover img {
+  transform: scale(1.07);
+  filter: saturate(1.2) contrast(1.1);
+}
+
+.auto-info {
+  position: relative;
+  padding: 22px;
+  z-index: 1;
+  font-family: var(--font-titulo);
+}
+
+.anio {
+  color: white;
+  font-weight: bold;
+}
+
+.badge-ferrari {
+  display: inline-block;
+  margin-left: 10px;
+  background: linear-gradient(135deg, #ffd100, #ffb700);
+  color: #111;
+  padding: 7px 13px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.auto-info h3 {
+  color: white;
+  margin: 18px 0 14px;
+  font-size: 23px;
+}
+
+.duenio {
+  color: #ffd100;
+}
+
+.duenio strong {
+  color: white;
+}
+
+.auto-info p {
+  color: #ddd;
+}
+
+.footer-card {
+  margin-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-card strong {
+  color: #ffd100;
+  font-size: 16px;
+}
+
+.footer-card a {
+  position: relative;
+
+  background: #050505;
+  color: #ff2800;
+
+  padding: 12px 22px;
+
+  border-radius: 14px;
+
+  border: 1px solid rgba(255,255,255,.20);
+
+  text-decoration: none;
+
+  font-family: var(--font-titulo);
+  font-weight: 600;
+
+  overflow: hidden;
+
+  transition: .3s ease;
+
+  box-shadow:
+    0 0 8px rgba(255,255,255,.08);
+}
+.footer-card a:hover {
+
+  color: #ff2800;
+
+  border-color: #ffd100;
+
+  transform: translateY(-2px);
+
+  animation: ferrariButtonGlow 2s infinite alternate;
+}
+
+.footer-card a::before {
+  content: "";
+
+  position: absolute;
+
+  left: 0;
+  top: 15%;
+
+  width: 4px;
+  height: 70%;
+
+  border-radius: 999px;
+
+  opacity: 0;
+
+  transform: scaleY(0);
+
+  transition: .3s ease;
+}
+
+.footer-card a:hover::before {
+  opacity: 1;
+  transform: scaleY(1);
+
+  animation: ferrariButtonBar 1.5s infinite alternate;
+}
+@keyframes ferrariButtonGlow {
+
+  0% {
+    border-color: #ffd100;
+
+    box-shadow:
+      0 0 10px rgba(255,209,0,.8),
+      0 0 25px rgba(255,209,0,.35);
+  }
+
+  100% {
+    border-color: #ff8c00;
+
+    box-shadow:
+      0 0 12px rgba(255,140,0,.8),
+      0 0 30px rgba(255,140,0,.4);
+  }
+}
+
+@keyframes ferrariButtonBar {
+
+  from {
+    background: #ffd100;
+    box-shadow: 0 0 10px #ffd100;
+  }
+
+  to {
+    background: #ff8c00;
+    box-shadow: 0 0 10px #ff8c00;
+  }
+}
+
+@media (max-width: 900px) {
+  .grid-autos {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,66 @@
+<section class="productos-header">
+
+  <div class="productos-texto">
+    <p class="eyebrow">Colección exclusiva</p>
+
+    <h2>Ferrari Collection Garage</h2>
+
+    <p>
+      Vehículos Ferrari de colección pertenecientes a pilotos,
+      deportistas y celebridades de nivel mundial.
+    </p>
+  </div>
+
+  <img
+    src="assets/logo/logoFerrari.png"
+    alt="Ferrari Logo"
+    class="header-logo-ferrari">
+
+</section>
+
+<section class="grid-autos">
+
+  <article class="auto-card" *ngFor="let auto of autos">
+
+    <img [src]="auto.imagen" [alt]="auto.modelo">
+
+    <div class="auto-info">
+
+      <span class="anio">
+        {{ auto.anio }}
+      </span>
+
+      <span class="badge-ferrari">
+        Ferrari Collection
+      </span>
+
+      <h3>
+        {{ auto.modelo }}
+      </h3>
+
+      <p class="duenio">
+        👤 Propietario:
+        <strong>{{ auto.duenio }}</strong>
+      </p>
+
+      <p>
+        🏁 {{ auto.motor }}
+      </p>
+
+      <div class="footer-card">
+
+        <strong>
+          {{ auto.precio }}
+        </strong>
+
+        <a [routerLink]="['/productos', auto.id]">
+          Ver detalle
+        </a>
+
+      </div>
+
+    </div>
+
+  </article>
+
+</section>

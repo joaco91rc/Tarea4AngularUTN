@@ -1,0 +1,50 @@
+<section class="detalle" *ngIf="autoSeleccionado">
+
+  <div class="detalle-imagen">
+    <img
+      [src]="autoSeleccionado.imagen"
+      [alt]="autoSeleccionado.modelo">
+  </div>
+
+  <div class="detalle-info">
+
+    <p class="eyebrow">Ferrari Collection</p>
+
+    <h2>{{ autoSeleccionado.modelo }}</h2>
+
+    <p class="duenio">
+      👤 Propietario:
+      <strong>{{ autoSeleccionado.duenio }}</strong>
+    </p>
+
+    <div class="datos">
+
+      <div>
+        <span>Año</span>
+        <strong>{{ autoSeleccionado.anio }}</strong>
+      </div>
+
+      <div>
+        <span>Motor</span>
+        <strong>{{ autoSeleccionado.motor }}</strong>
+      </div>
+
+      <div>
+        <span>Precio</span>
+        <strong>{{ autoSeleccionado.precio }}</strong>
+      </div>
+
+      <div>
+        <span>ID</span>
+        <strong>{{ autoSeleccionado.id }}</strong>
+      </div>
+
+    </div>
+
+    <a routerLink="/productos">
+      ← Volver a la colección
+    </a>
+
+  </div>
+
+</section>

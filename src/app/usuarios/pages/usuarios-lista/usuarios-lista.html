@@ -1,0 +1,49 @@
+<section class="usuarios-header">
+
+  <div class="usuarios-texto">
+    <p class="eyebrow">Ferrari Elite Club</p>
+
+    <h2>Clientes Exclusivos</h2>
+
+    <p>
+      Pilotos, deportistas y celebridades autorizadas para adquirir
+      vehículos Ferrari de colección.
+    </p>
+  </div>
+
+  <img
+    src="assets/logo/logoFerrari.png"
+    alt="Ferrari Logo"
+    class="header-logo-ferrari">
+
+</section>
+
+<div class="clientes-grid">
+
+  <article class="cliente-card" *ngFor="let cliente of clientes">
+
+    <img [src]="cliente.foto" [alt]="cliente.nombre">
+
+    <div class="contenido">
+
+      <span class="badge">
+        {{ cliente.nivel }}
+      </span>
+
+      <h3>{{ cliente.nombre }}</h3>
+      <p class="cliente-status">
+  🏎️ Miembro Ferrari Exclusive Club
+</p>
+      <p>
+        🌍 {{ cliente.pais }}
+      </p>
+
+      <p>
+        🏎️ {{ cliente.interes }}
+      </p>
+
+    </div>
+
+  </article>
+
+</div>
